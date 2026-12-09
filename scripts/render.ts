@@ -1,9 +1,12 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { GIFEncoder, quantize, applyPalette } from 'gifenc';
-import { renderSlash, pixelsToSvg } from '../src/renderer';
+import gifenc from 'gifenc';
+import { writeShowerGif } from './shower-gif';
+import { renderSlash, pixelsToSvg, type RenderOptions } from '../src/renderer';
 import { IDS, type StyleId } from '../src/styles';
+
+const { GIFEncoder, quantize, applyPalette } = gifenc;
 
 type Config = {
   username: string;
@@ -43,7 +46,7 @@ const seed = config.seed || `${config.platform || 'custom'}:${username.toLowerCa
 const outputDir = config.outputDir || 'dist';
 await fs.mkdir(outputDir, { recursive: true });
 
-const renderOptions = { size, styles, power, background, seed, styleWeights: config.styleWeights, styleColors: config.styleColors, effects: config.effects };
+const renderOptions: RenderOptions = { size, styles, power, background, seed, styleWeights: config.styleWeights, styleColors: config.styleColors, effects: config.effects };
 const still = renderSlash({ ...renderOptions, phase: 0 });
 const svg = pixelsToSvg(still, size, `GitBreathing slash for ${username}`);
 await fs.writeFile(path.join(outputDir, 'slash.svg'), svg, 'utf8');
@@ -65,10 +68,14 @@ for (const pixels of framePixels) {
 gif.finish();
 await fs.writeFile(path.join(outputDir, 'slash.gif'), Buffer.from(gif.bytes()));
 
+await writeShowerGif(path.join(outputDir, 'commit-shower.gif'), {
+  styles, power, seed, styleWeights: config.styleWeights, styleColors: config.styleColors,
+}, frames, fps);
+
 const metadata = {
   generator: 'GitBreathing', version: '1.0.0', username, platform: config.platform || 'custom',
   contributions, power: Number(power.toFixed(4)), styles, resolution: size, maxResolution: maxSize, frames, fps,
-  seed, outputs: ['slash.svg', 'slash.gif', 'slash.png'],
+  seed, outputs: ['slash.svg', 'slash.gif', 'slash.png', 'commit-shower.gif'],
 };
 await fs.writeFile(path.join(outputDir, 'metadata.json'), `${JSON.stringify(metadata, null, 2)}\n`);
 console.log(`GitBreathing rendered ${styles.join(' + ')} for ${username}: ${contributions} contributions, ${Math.round(power * 100)}% power, ${size}x${size}.`);

@@ -30,13 +30,14 @@ jobs:
           RESPONSE=$(curl --fail-with-body -fsS -H "Authorization: bearer $GH_TOKEN" -H 'Content-Type: application/json' -d "$BODY" https://api.github.com/graphql)
           TOTAL=$(printf '%s' "$RESPONSE" | jq -er '.data.user.contributionsCollection.contributionCalendar.totalContributions')
           echo "CONTRIBUTIONS=$TOTAL" >> "$GITHUB_ENV"
+      - run: npm run test:shower
       - run: npm run render
       - name: Commit generated assets
         shell: bash
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add dist/slash.svg dist/slash.gif dist/slash.png dist/metadata.json
+          git add dist/commit-shower.gif dist/slash.svg dist/slash.gif dist/slash.png dist/metadata.json
           if git diff --cached --quiet; then echo 'No artwork changes.'; exit 0; fi
           git commit -m 'chore: update GitBreathing artwork'
           git push

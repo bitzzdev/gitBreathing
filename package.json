@@ -8,7 +8,9 @@
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "render": "tsx scripts/render.ts",
-    "render:preview": "CONTRIBUTIONS=1200 tsx scripts/render.ts"
+    "render:preview": "CONTRIBUTIONS=1200 tsx scripts/render.ts",
+    "render:shower-preview": "tsx scripts/shower-preview.ts",
+    "test:shower": "tsx scripts/verify-shower.ts"
   },
   "dependencies": {
     "gifenc": "^1.0.3",

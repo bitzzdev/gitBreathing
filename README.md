@@ -3,11 +3,22 @@
 Procedural, deterministic breathing-style pixel slash art for GitHub and GitLab profile READMEs. Contribution activity controls the slash's strength, density and detail. GitBreathing produces **both SVG and animated GIF**, plus a PNG preview and metadata.
 
 - No character sprites or rank system. Only breathing-style slash effects.
-- Sun, Moon, Water and Mist layers can be combined and reordered.
+- The original pixel renderer combines and reorders style layers. The ASCII shower plays the configured styles in order.
 - Username, style composition and configuration seed the renderer, producing reproducible user-specific artwork.
 - Contribution power scales from faint, sparse art to a dense 128 × 128 slash.
 - No hosted backend, telemetry, central token storage or paid image API.
 - Each user runs the workflow in their own GitHub Actions or GitLab CI/CD environment.
+
+
+## Animated ASCII commit shower
+
+![Water Breathing ASCII dragon with a curling wake and falling contribution particles](docs/preview/commit-shower.gif)
+
+[Watch all 14 breathing styles](docs/preview/breathing-styles.gif). The gallery cycles through Sun, Moon, Water, Flame, Thunder, Wind, Stone, Insect, Serpent, Flower, Love, Sound, Beast and Mist.
+
+The original ASCII designs use a dragon for Water, Flame and Thunder, a snake for Serpent, and distinct elemental shapes for the other styles. Contribution activity sets the density of the falling marks and the width of the wake. The checked-in previews use sample activity, so they display before CI runs. Rebuild them with `npm run render:shower-preview`.
+
+The regular render also writes a contribution-powered `dist/commit-shower.gif`.
 
 ## Quick start
 
@@ -24,6 +35,7 @@ Generated files:
 
 | File | Purpose |
 | --- | --- |
+| `dist/commit-shower.gif` | Animated ASCII commit shower |
 | `dist/slash.svg` | Crisp, scalable static README artwork |
 | `dist/slash.gif` | Animated slash effect |
 | `dist/slash.png` | Static raster preview |
