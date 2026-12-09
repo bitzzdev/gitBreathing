@@ -1,0 +1,25 @@
+{
+  "generator": "GitBreathing",
+  "version": "1.0.0",
+  "username": "bitzzdev",
+  "platform": "github",
+  "contributions": 841,
+  "power": 0.1682,
+  "styles": [
+    "sun",
+    "moon",
+    "water",
+    "mist"
+  ],
+  "resolution": 57,
+  "maxResolution": 128,
+  "frames": 24,
+  "fps": 12,
+  "seed": "github:bitzzdev:sun,moon,water,mist",
+  "outputs": [
+    "slash.svg",
+    "slash.gif",
+    "slash.png",
+    "commit-shower.gif"
+  ]
+}
