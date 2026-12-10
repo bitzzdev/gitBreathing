@@ -3,15 +3,15 @@
   "version": "1.0.0",
   "username": "bitzzdev",
   "platform": "github",
-  "contributions": 1142,
-  "power": 0.2284,
+  "contributions": 1152,
+  "power": 0.2304,
   "styles": [
     "sun",
     "moon",
     "water",
     "mist"
   ],
-  "resolution": 65,
+  "resolution": 66,
   "maxResolution": 128,
   "frames": 24,
   "fps": 12,
